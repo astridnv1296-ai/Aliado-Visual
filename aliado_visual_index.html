@@ -1,0 +1,262 @@
+<!--
+  Aliado Visual - One-page portfolio (index.html)
+  - Single-file HTML + CSS for easy upload to GitHub Pages or Netlify
+  - Accessible, minimal, large typography for older users
+  - Replace images in /img and update contact links
+-->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aliado Visual — Branding • Letreros • Redes • Fotografía</title>
+  <meta name="description" content="Aliado Visual: diseño para pequeños negocios — branding, letreros, contenido para redes y fotografía. Contáctanos para darle imagen a tu marca.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Minimal CSS (embedded so it's unopinionated to upload) -->
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f1724; /* dark slate */
+      --muted:#6b7280;
+      --primary:#0b5fa5; /* confianza: azul */
+      --accent:#ff7a59;  /* llamado a la acción, cálido */
+      --radius:12px;
+      --max:1100px;
+    }
+    /* Reset-ish */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:18px; /* larger base for readability */
+      padding:20px 16px;
+      display:flex;justify-content:center;
+    }
+    .wrap{max-width:var(--max);width:100%}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:8px 0 24px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),#1f7ec6);
+      color:#fff;font-weight:700;font-family:Poppins, Inter;font-size:18px;letter-spacing:0.2px
+    }
+    .brand h1{font-family:Poppins;margin:0;font-size:20px}
+    .brand p{margin:0;color:var(--muted);font-size:14px}
+
+    nav a{margin-left:12px;text-decoration:none;color:var(--primary);font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:18px 0 28px}
+    .hero-card{background:#f8fafc;border-radius:var(--radius);padding:20px;display:flex;gap:18px;align-items:center}
+    .hero-left{flex:1}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(11,95,165,0.08);color:var(--primary);font-weight:600;font-size:13px;margin-bottom:8px}
+    .hero-title{font-family:Poppins;font-size:28px;margin:0 0 8px}
+    .hero-text{color:var(--muted);font-size:16px;margin:0 0 12px}
+
+    .ctas{display:flex;gap:10px}
+    .btn{display:inline-block;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-soft{background:transparent;border:2px solid #e6eef8;color:var(--primary)}
+
+    /* Services */
+    .grid{display:grid;gap:12px}
+    .services{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+    .service{background:#fff;border:1px solid #eef2f6;padding:14px;border-radius:10px}
+    .service h3{margin:0 0 6px;font-size:16px}
+    .service p{margin:0;color:var(--muted);font-size:15px}
+
+    /* Portfolio gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+    .project{border-radius:10px;overflow:hidden;border:1px solid #eef2f6;background:#fff}
+    .project img{width:100%;height:180px;object-fit:cover;display:block}
+    .project .meta{padding:10px}
+    .project .meta strong{display:block}
+    .project .meta small{color:var(--muted)}
+
+    /* Contact */
+    .contact{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:10px;background:#f8fafc}
+    .contact a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);padding:12px;border-radius:8px;border:1px solid rgba(15,23,36,0.06)}
+    .contact a .icon{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:#fff;border:1px solid #eef2f6}
+
+    footer{padding:18px 0 40px;color:var(--muted);font-size:14px}
+
+    /* Accessibility helpers */
+    a{cursor:pointer}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Responsive tweaks */
+    @media(min-width:880px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-title{font-size:36px}
+      .hero-card{padding:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header role="banner" aria-label="Cabecera del sitio">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AV</div>
+        <div>
+          <h1>Aliado Visual</h1>
+          <p>Branding • Letreros • Redes • Fotografía</p>
+        </div>
+      </div>
+      <nav role="navigation" aria-label="Navegación principal">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card" role="region" aria-label="Presentación principal">
+          <div class="hero-left">
+            <div class="kicker">Diseño para pequeños negocios</div>
+            <h2 class="hero-title">Hacemos que tu negocio se vea como se siente</h2>
+            <p class="hero-text">Aliado Visual ayuda a emprendedores y comercios locales a crear imagen clara y profesional: identidad, letreros, contenido para redes y fotos pensadas para vender.</p>
+            <div class="ctas">
+              <a class="btn btn-primary" href="#contacto">Contactar</a>
+              <a class="btn btn-soft" href="#portfolio">Ver trabajos</a>
+            </div>
+          </div>
+
+          <!-- Lado derecho con contacto rápido -->
+          <aside aria-label="Contacto rápido" style="padding-left:10px">
+            <div class="contact" style="min-width:260px">
+              <strong>Contacta rápido</strong>
+              <a href="mailto:tucorreo@ejemplo.com?subject=Quiero%20información%20-%20Aliado%20Visual" aria-label="Enviar correo">
+                <span class="icon">✉️</span>
+                <span>
+                  <div style="font-weight:600">Correo</div>
+                  <div style="color:var(--muted);font-size:14px">tucorreo@ejemplo.com</div>
+                </span>
+              </a>
+              <a href="https://wa.me/34123456789" aria-label="Enviar WhatsApp">
+                <span class="icon">💬</span>
+                <span>
+                  <div style="font-weight:600">WhatsApp</div>
+                  <div style="color:var(--muted);font-size:14px">+34 123 456 789</div>
+                </span>
+              </a>
+              <a href="https://instagram.com/tuusuario" aria-label="Ver Instagram">
+                <span class="icon">📷</span>
+                <span>
+                  <div style="font-weight:600">Instagram</div>
+                  <div style="color:var(--muted);font-size:14px">@tuusuario</div>
+                </span>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Imagen o muestra visual simple (sustituir por tus fotos en /img) -->
+        <div style="display:grid;align-items:center;justify-items:center">
+          <div style="width:100%;max-width:420px;border-radius:12px;overflow:hidden;border:1px solid #eef2f6;">
+            <img src="img/hero.jpg" alt="Ejemplo de trabajo de Aliado Visual" style="width:100%;height:300px;object-fit:cover;display:block">
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section id="servicios" aria-labelledby="servicios-title">
+        <h2 id="servicios-title" style="margin:18px 0 8px;font-size:22px">Servicios</h2>
+        <div class="grid services">
+          <div class="service">
+            <h3>Branding</h3>
+            <p>Logotipo, paleta, tipografías y manual básico para que tu marca se vea profesional y coherente.</p>
+          </div>
+          <div class="service">
+            <h3>Letreros y rotulación</h3>
+            <p>Diseño de rótulos, vinilos y señales pensadas para el local y para que se lean desde la calle.</p>
+          </div>
+          <div class="service">
+            <h3>Redes sociales</h3>
+            <p>Plantillas, publicaciones y estrategia visual para que tu feed comunique y venda.</p>
+          </div>
+          <div class="service">
+            <h3>Fotografía de marca</h3>
+            <p>Sesiones rápidas y económicas para productos, equipo o espacio — fotos listas para web y redes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section id="portfolio" aria-labelledby="port-title" style="margin-top:20px">
+        <h2 id="port-title" style="font-size:22px;margin-bottom:8px">Portfolio</h2>
+        <p style="color:var(--muted);margin-top:0">Proyectos destacados — toca o haz click para ver detalles.</p>
+        <div class="gallery" role="list">
+          <!-- Reemplaza las imágenes en /img con tus proyectos reales -->
+          <article class="project" role="listitem">
+            <img src="img/proyecto1.jpg" alt="Proyecto: identidad para cafetería local">
+            <div class="meta">
+              <strong>Cafetería La Esquina</strong>
+              <small>Branding + Fotografía</small>
+            </div>
+          </article>
+
+          <article class="project" role="listitem">
+            <img src="img/proyecto2.jpg" alt="Proyecto: letrero y fachada para tienda de ropa">
+            <div class="meta">
+              <strong>Ropa Urbana</strong>
+              <small>Letrero + Rotulación</small>
+            </div>
+          </article>
+
+          <article class="project" role="listitem">
+            <img src="img/proyecto3.jpg" alt="Proyecto: publicaciones para redes sociales de restaurante">
+            <div class="meta">
+              <strong>Restaurante Sol</strong>
+              <small>Redes Sociales + Fotografía</small>
+            </div>
+          </article>
+
+          <!-- Añade más proyectos según necesites -->
+        </div>
+      </section>
+
+      <!-- Contacto final con CTA grande -->
+      <section id="contacto" aria-labelledby="contacto-title" style="margin-top:22px">
+        <h2 id="contacto-title" style="font-size:22px;margin-bottom:8px">Contacto</h2>
+        <p style="color:var(--muted);margin-top:0">Escribe, llama o envía un mensaje por WhatsApp — respondemos rápido y te orientamos sin compromiso.</p>
+
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+          <a class="btn btn-primary" href="mailto:tucorreo@ejemplo.com?subject=Presupuesto%20-%20Aliado%20Visual" style="max-width:360px">Enviar correo</a>
+          <a class="btn" href="tel:+34123456789" style="border:1px solid #e6eef8;max-width:360px">Llamar ahora</a>
+          <a class="btn" href="https://wa.me/34123456789" style="background:var(--accent);color:#fff;max-width:360px">WhatsApp</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer role="contentinfo">
+      <p style="margin-top:28px">Aliado Visual • Diseño para pequeños negocios • <a href="#contacto">Contáctanos</a></p>
+    </footer>
+  </div>
+
+  <!-- Small JS: smooth scrolling + keyboard focus improvement -->
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',function(e){
+        var target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); target.setAttribute('tabindex','-1'); target.focus(); }
+      });
+    });
+  </script>
+</body>
+</html>
